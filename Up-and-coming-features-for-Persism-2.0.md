@@ -42,8 +42,15 @@ let's say your schema looks like this:
 
 Prior versions you'd have to query like this:
 
+    // Reduced for brevity 
+    class Contact {
+         int id;
+         String contactType;
+         String firstName;
+         String lastName;
+    }
 
-`query(Contact.class, "SELECT ID, [Contact Type], [First Name], [Last Name] FROM Contacts WHERE [Contact Type] = ?", "AA");`
+`query(Contact.class, "SELECT * FROM Contacts WHERE [Contact Type] = ?", "AA");`
 
 Now you can write it like this:
 
