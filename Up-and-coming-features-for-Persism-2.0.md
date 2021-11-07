@@ -6,7 +6,6 @@ Persism 2.0 is in progress with the main goal to bring it to minimum Java 17. Pe
 
 ### Type safe parameters to query and fetch methods.
 
-
 Currently Persism uses a String for the SQL statements and Object array for parameters. This causes some issues with method overloading. I would like methods that can leave out the SQL or parameters and use nice defaults. With String and Object array some overloads won't work. The issue comes if I have 
 
   ` query(Pojo.class, 1,2,3,4);`
@@ -40,16 +39,31 @@ Then I realized it would be nice if I could just use property names instead of c
 let's say your schema looks like this:
 
     CREATE TABLE Contacts(
-     identity int NOT NULL PRIMARY KEY,
+     ID int NOT NULL PRIMARY KEY,
      "Contact Type" char(2) NOT NULL,
      "First Name" varchar(50) NOT NULL,
      "Last Name" varchar(50) NOT NULL )
 
-
-d
-dddd
+Prior versions you'd have to query like this:
 
 
+`query(Contact.class, "SELECT ID, [Contact Type], [Last Name] FROM Contacts WHERE [Contact Type] = ?", "AA");`
+
+Now you can write it like this:
+
+`query(Contact.class, where(":contactType = ?", "AA");`
+
+Note the colon ":" indicates the start of the property name. Persism parses and replaces the property name with the column name for you. Nice!
+
+### Named Parameters
+
+Another new feature is the ability to use named parameters. These are useful where you have a complex WHERE clause that repeats values.
+
+
+    var sql = where("(:firstname = @name OR :company = @name) and :lastname = @last and :city = @city and :amountOwed > @owe ORDER BY :dateAdded");
+    var contacts = session.query(Contact.class, sql, params(Map.of("name", "Fred", "last", "Flintstone", "owe", 10, "city", "Somewhere")));
+
+Named parameters use the common convention of using @ to indicate the parameter name. Use the new useful Map.of method to make things even easier!
 
 
 
