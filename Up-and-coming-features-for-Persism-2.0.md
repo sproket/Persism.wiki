@@ -32,15 +32,13 @@ Because for Tables and Views Persism knows all the columns anyway so you don't h
 
 Then I realized it would be nice if I could just use property names instead of column names in the where() method.  This is useful if your column names are different and you don't want to have switch mental contexts to try to remember column names.
 
-let's say your schema looks like this:
+Let's say your schema/class looks like this:
 
     CREATE TABLE Contacts(
      ID int NOT NULL PRIMARY KEY,
      [Contact Type] char(2) NOT NULL,
      [First Name] varchar(50) NOT NULL,
      [Last Name] varchar(50) NOT NULL )
-
-Prior versions you'd have to query like this:
 
     // Reduced for brevity 
     class Contact {
@@ -49,6 +47,9 @@ Prior versions you'd have to query like this:
          String firstName;
          String lastName;
     }
+
+
+Prior versions you'd have to query like this:
 
 `query(Contact.class, "SELECT * FROM Contacts WHERE [Contact Type] = ?", "AA");`
 
@@ -62,12 +63,9 @@ Note the colon ":" indicates the start of the property name. Persism parses and 
 
 Another new feature is the ability to use named parameters. These are useful where you have a complex WHERE clause that repeats values.
 
-
     var sql = where("(:firstname = @name OR :company = @name) and :amountOwed > @owe ORDER BY :dateAdded");
     var contacts = session.query(Contact.class, sql, params(Map.of("name", "Fred", "owe", 10)));
 
 Named parameters use the common convention of using @ to indicate the parameter name. Use the new useful Map.of method to make things even easier!
 
-
-
-
+Currently you can grab a build under the "persism2" branch. I'm still testing it for performance but it should be ready soon!
