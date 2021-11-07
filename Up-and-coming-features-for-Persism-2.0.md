@@ -1,7 +1,5 @@
 Persism 2.0 is in progress with the main goal to bring it to minimum Java 17. Persism 1.x (currently 1.2) will remain for Java 8 + developers.
 
-## New features
-
 ### Type safe parameters to query and fetch methods.
 
 Currently Persism uses a String for the SQL statements and Object array for parameters. This causes some issues with method overloading. I would like methods that can leave out the SQL or parameters and use nice defaults. With String and Object array some overloads won't work. The issue comes if I have 
