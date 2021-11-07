@@ -36,14 +36,14 @@ let's say your schema looks like this:
 
     CREATE TABLE Contacts(
      ID int NOT NULL PRIMARY KEY,
-     "Contact Type" char(2) NOT NULL,
-     "First Name" varchar(50) NOT NULL,
-     "Last Name" varchar(50) NOT NULL )
+     [Contact Type] char(2) NOT NULL,
+     [First Name] varchar(50) NOT NULL,
+     [Last Name] varchar(50) NOT NULL )
 
 Prior versions you'd have to query like this:
 
 
-`query(Contact.class, "SELECT ID, [Contact Type], [Last Name] FROM Contacts WHERE [Contact Type] = ?", "AA");`
+`query(Contact.class, "SELECT ID, [Contact Type], [First Name], [Last Name] FROM Contacts WHERE [Contact Type] = ?", "AA");`
 
 Now you can write it like this:
 
