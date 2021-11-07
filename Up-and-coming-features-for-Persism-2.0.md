@@ -71,3 +71,5 @@ Another new feature is the ability to use named parameters. These are useful whe
 Named parameters use the common convention of using @ to indicate the parameter name. Use the new useful Map.of method to make things even easier!
 
 Currently you can grab a build under the "persism2" branch. I'm still testing it for performance but it should be ready soon!
+
+Let me know what you think! 
