@@ -57,7 +57,7 @@ Prior versions you'd have to query like this:
 
 Now you can write it like this:
 
-`query(Contact.class, where(":contactType = ?", "AA");`
+`query(Contact.class, where(":contactType = ?"), params("AA"));`
 
 Note the colon ":" indicates the start of the property name. Persism parses and replaces the property name with the column name for you. Nice!
 
