@@ -30,6 +30,8 @@ For SQL I added a where() method which looks like this:
 
 Because for Tables and Views Persism knows all the columns anyway so you don't have to spell them all out. Nice! 
 
+### Property names for queries
+
 Then I realized it would be nice if I could just use property names instead of column names in the where() method.  This is useful if your column names are different and you don't want to have switch mental contexts to try to remember column names.
 
 Let's say your schema/class looks like this:
