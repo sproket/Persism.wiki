@@ -58,8 +58,8 @@ Note the colon ":" indicates the start of the property name. Persism parses and 
 Another new feature is the ability to use named parameters. These are useful where you have a complex WHERE clause that repeats values.
 
 
-    var sql = where("(:firstname = @name OR :company = @name) and :lastname = @last and :city = @city and :amountOwed > @owe ORDER BY :dateAdded");
-    var contacts = session.query(Contact.class, sql, params(Map.of("name", "Fred", "last", "Flintstone", "owe", 10, "city", "Somewhere")));
+    var sql = where("(:firstname = @name OR :company = @name) and :amountOwed > @owe ORDER BY :dateAdded");
+    var contacts = session.query(Contact.class, sql, params(Map.of("name", "Fred", "owe", 10)));
 
 Named parameters use the common convention of using @ to indicate the parameter name. Use the new useful Map.of method to make things even easier!
 
