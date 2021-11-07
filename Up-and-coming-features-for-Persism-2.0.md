@@ -1,5 +1,3 @@
-# Up and coming features for Persism 2.0
-
 Persism 2.0 is in progress with the main goal to bring it to minimum Java 17. Persism 1.x (currently 1.2) will remain for Java 8 + developers.
 
 ## New features
