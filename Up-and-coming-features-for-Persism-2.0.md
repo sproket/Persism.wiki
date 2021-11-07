@@ -24,7 +24,7 @@ In order to properly resolve this I marked the older methods deprecated and crea
 
 `...`
 
-`query(Pojo.class, sql("select * FROM POJO WHERE ID = ?"), params(1));`
+`query(Pojo.class, sql("SELECT column1, column2, column3, etc  FROM POJO WHERE ID = ?"), params(1));`
 
 It seemed at first to be a bit overkill until I realized I could now more easily add extra features to both new types.
 
@@ -33,5 +33,8 @@ For SQL I added a where() method which looks like this:
 `query(Pojo.class, where("ID = ?"), params(1));`
 
 Because for Tables and Views Persism knows all the columns anyway so you don't have to spell them all out. This is nicer! 
+
+Then I realized it would be nice if I could just use property names instead of column names in the where() method.  This is useful if your column names are different and you don't want to have switch mental contexts to try to remember column names.
+
 
 
