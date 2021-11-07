@@ -6,13 +6,14 @@ Persism 2.0 is in progress with the main goal to bring it to minimum Java 17. Pe
 
 ### Type safe parameters to query and fetch methods.
 
+
 Currently Persism uses a String for the SQL statements and Object array for parameters. This causes some issues with method overloading. I would like methods that can leave out the SQL or parameters and use nice defaults. With String and Object array some overloads won't work. The issue comes if I have 
 
   ` query(Pojo.class, 1,2,3,4);`
 
 Where I don't need the SQL since I can assume that the parameters are primary keys. This would result in a query like this:
 
-SELECT * FROM POJO WHERE 'ID' IN (1,2,3,4)
+`SELECT * FROM POJO WHERE 'ID' IN (1,2,3,4)`
 
 Which is a nice convenience! The issue comes if the primary keys are strings. In that case Java calls the overload passing the first primary key value as the SQL parameter. :(
 
@@ -32,9 +33,24 @@ For SQL I added a where() method which looks like this:
 
 `query(Pojo.class, where("ID = ?"), params(1));`
 
-Because for Tables and Views Persism knows all the columns anyway so you don't have to spell them all out. This is nicer! 
+Because for Tables and Views Persism knows all the columns anyway so you don't have to spell them all out. Nice! 
 
 Then I realized it would be nice if I could just use property names instead of column names in the where() method.  This is useful if your column names are different and you don't want to have switch mental contexts to try to remember column names.
+
+let's say your schema looks like this:
+
+    CREATE TABLE Contacts(
+     identity int NOT NULL PRIMARY KEY,
+     "Contact Type" char(2) NOT NULL,
+     "First Name" varchar(50) NOT NULL,
+     "Last Name" varchar(50) NOT NULL )
+
+
+d
+dddd
+
+
+
 
 
 
